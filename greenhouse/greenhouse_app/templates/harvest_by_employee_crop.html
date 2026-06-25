@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Эффективность сотрудников (сбор урожая)</h2>
+<form method="get" class="row g-3">
+    <div class="col-md-4">
+        <label class="form-label">Дата начала</label>
+        <input type="date" name="start_date" class="form-control" value="{{ start_date|default:'' }}">
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Дата окончания</label>
+        <input type="date" name="end_date" class="form-control" value="{{ end_date|default:'' }}">
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Сформировать</button>
+    </div>
+</form>
+
+{% if report_data %}
+<table class="table table-bordered table-striped mt-4">
+    <thead>
+        <tr>
+            <th>Сотрудник</th>
+            <th>Культура</th>
+            <th>Собрано, кг</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for employee, crops in report_data.items %}
+            {% for item in crops %}
+            <tr>
+                <td>{{ employee }}</td>
+                <td>{{ item.crop }}</td>
+                <td>{{ item.total_weight }}</td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+    </tbody>
+</table>
+{% elif start_date and end_date %}
+<p class="text-warning">Нет данных за указанный период.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Расчёт заработной платы (с премией 10%)</h2>
+<table class="table table-bordered mt-4">
+    <thead>
+        <tr>
+            <th>Сотрудник</th>
+            <th>Должность</th>
+            <th>Оклад (руб.)</th>
+            <th>Премия (руб.)</th>
+            <th>Итого (руб.)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in data %}
+        <tr>
+            <td>{{ item.employee }}</td>
+            <td>{{ item.position }}</td>
+            <td>{{ item.salary|floatformat:2 }}</td>
+            <td>{{ item.bonus|floatformat:2 }}</td>
+            <td><strong>{{ item.total|floatformat:2 }}</strong></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

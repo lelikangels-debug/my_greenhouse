@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Объём реализации по культурам</h2>
+<form method="get" class="row g-3">
+    <div class="col-md-4">
+        <label class="form-label">Дата начала</label>
+        <input type="date" name="start_date" class="form-control" value="{{ start_date|default:'' }}">
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Дата окончания</label>
+        <input type="date" name="end_date" class="form-control" value="{{ end_date|default:'' }}">
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Сформировать</button>
+    </div>
+</form>
+
+{% if data %}
+<table class="table table-striped mt-4">
+    <thead>
+        <tr>
+            <th>Культура</th>
+            <th>Общий объём (кг)</th>
+            <th>Общая выручка (руб.)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.crop__name }}</td>
+            <td>{{ row.total_kg }}</td>
+            <td>{{ row.total_amount|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% elif start_date and end_date %}
+<p class="text-warning">Нет данных за указанный период.</p>
+{% endif %}
+{% endblock %}

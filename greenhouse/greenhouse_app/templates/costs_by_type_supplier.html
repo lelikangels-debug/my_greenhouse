@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Затраты по типам товаров и поставщикам</h2>
+<form method="get" class="row g-3">
+    <div class="col-md-3">
+        <label class="form-label">Дата начала</label>
+        <input type="date" name="start_date" class="form-control" value="{{ start_date|default:'' }}">
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Дата окончания</label>
+        <input type="date" name="end_date" class="form-control" value="{{ end_date|default:'' }}">
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Поставщик</label>
+        <select name="supplier" class="form-select">
+            <option value="">Все поставщики</option>
+            {% for supplier in suppliers %}
+                <option value="{{ supplier.id }}" {% if supplier.id|stringformat:"s" == supplier_id %}selected{% endif %}>
+                    {{ supplier.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Сформировать</button>
+    </div>
+</form>
+
+{% if report_data %}
+<table class="table table-bordered table-striped mt-4">
+    <thead>
+        <tr>
+            <th>Тип товара</th>
+            <th>Поставщик</th>
+            <th>Затраты, руб.</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product_type, suppliers in report_data.items %}
+            {% for item in suppliers %}
+            <tr>
+                <td>{{ product_type }}</td>
+                <td>{{ item.supplier }}</td>
+                <td>{{ item.total|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr style="font-weight: bold; background-color: #e9ecef;">
+            <td colspan="2" style="text-align: right;">ИТОГО:</td>
+            <td>{{ total_sum|floatformat:2 }}</td>
+        </tr>
+    </tfoot>
+</table>
+{% elif start_date and end_date %}
+<p class="text-warning">Нет данных за указанный период.</p>
+{% endif %}
+{% endblock %}

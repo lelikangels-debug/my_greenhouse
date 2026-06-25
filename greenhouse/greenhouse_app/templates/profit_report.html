@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Финансовый отчёт (прибыль)</h2>
+<form method="get" class="row g-3">
+    <div class="col-md-4">
+        <label class="form-label">Дата начала</label>
+        <input type="date" name="start_date" class="form-control" value="{{ start_date|default:'' }}">
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Дата окончания</label>
+        <input type="date" name="end_date" class="form-control" value="{{ end_date|default:'' }}">
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Сформировать</button>
+    </div>
+</form>
+
+{% if revenue is not None %}
+<table class="table table-bordered mt-4">
+    <tr><th>Выручка</th><td>{{ revenue|floatformat:2 }} руб.</td></tr>
+    <tr><th>Затраты на закупки</th><td>{{ costs|floatformat:2 }} руб.</td></tr>
+    <tr class="table-success"><th>Прибыль</th><td><strong>{{ profit|floatformat:2 }} руб.</strong></td></tr>
+</table>
+{% elif start_date and end_date %}
+<p class="text-warning">Нет данных за указанный период.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Выручка по культурам и месяцам</h2>
+<form method="get" class="row g-3">
+    <div class="col-md-3">
+        <label class="form-label">Дата начала</label>
+        <input type="date" name="start_date" class="form-control" value="{{ start_date|default:'' }}">
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Дата окончания</label>
+        <input type="date" name="end_date" class="form-control" value="{{ end_date|default:'' }}">
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Культура</label>
+        <select name="crop" class="form-select">
+            <option value="">Все культуры</option>
+            {% for crop in crops %}
+                <option value="{{ crop.id }}" {% if crop.id|stringformat:"s" == crop_id %}selected{% endif %}>
+                    {{ crop.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Сформировать</button>
+    </div>
+</form>
+
+{% if report_data %}
+<table class="table table-bordered table-striped mt-4">
+    <thead>
+        <tr>
+            <th>Культура</th>
+            <th>Месяц</th>
+            <th>Выручка, руб.</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for crop, months in report_data.items %}
+            {% for item in months %}
+            <tr>
+                <td>{{ crop }}</td>
+                <td>{{ item.month }}</td>
+                <td>{{ item.total|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr style="font-weight: bold; background-color: #e9ecef;">
+            <td colspan="2" style="text-align: right;">ИТОГО:</td>
+            <td>{{ total_sum|floatformat:2 }}</td>
+        </tr>
+    </tfoot>
+</table>
+{% elif start_date and end_date %}
+<p class="text-warning">Нет данных за указанный период.</p>
+{% endif %}
+{% endblock %}
